@@ -8,17 +8,51 @@ import { Menu, X, ChevronUp, ChevronDown, Minus } from 'lucide-react';
 const word = "INFORMATYKA 6.0";
 
 const colleges = [
-  { name: "College of Engineering Trivandrum ", points: 0, rankChange: 0 },
-  { name: "Government Engineering College Thissur", points: 0, rankChange: 0 },
-  { name: "Model Engineering College", points: 0, rankChange: 0 },
-  { name: "TKM College of Engineering", points: 0, rankChange: 0 },
-  { name: "Government Engineering College Barton Hill", points: 0, rankChange: 0 },
-  { name: "NSS College of Engineering Palakkad", points: 0, rankChange: 0 },
-  { name: "Mar Athanasius College of Engineering", points: 0, rankChange: 0 },
-  { name: "Federal Institute of Science and Technology", points: 0, rankChange: 0 },
-  { name: "Rajagiri School of Engineering & Technology", points: 0, rankChange: 0 },
-  { name: "SCMS School of Engineering and Technology", points: 0, rankChange: 0 }
+  { name: "Toc H Institute of Science and Technology", points: 50, rankChange: 0 },
+  { name: "St. Joseph's College of Engineering and Technology", points: 50, rankChange: 0 },
+  { name: "Adi Shankara Institute of Engineering and Technology", points: 25, rankChange: 0 },
+  { name: "CUSAT", points: 25, rankChange: 0 },
+  { name: "Federal Institute of Science and Technology", points: 25, rankChange: 0 },
+  { name: "Govt. Model Engineering College Thrikkakara", points: 25, rankChange: 0 },
+  { name: "Mar Athanasius College of Engineering", points: 25, rankChange: 0 },
+  { name: "Mar Baselios Institute of Technology and Science", points: 25, rankChange: 0 },
+  { name: "Rajagiri School of Engineering & Technology", points: 25, rankChange: 0 },
+  { name: "SCMS School of Engineering and Technology", points: 25, rankChange: 0 },
+  { name: "Muthoot Institute of Technology & Science ", points: 25, rankChange: 0 },
+  { name: "Sree Narayana Gurukulam College of Engineering", points: 25, rankChange: 0 },
+  { name: "VISAT Engineering College", points: 25, rankChange: 0 },
+  { name: "Rajiv Gandhi Institute of Technology", points: 25, rankChange: 0 },
+  { name: "College of Engineering Kidangoor", points: 25, rankChange: 0 },
+  { name: "Mangalam College of Engineering", points: 25, rankChange: 0 },
+  { name: "Amal Jyothi College of Engineering", points: 25, rankChange: 0 },
+  { name: "College of Engineering Poonjar", points: -20, rankChange: 0 },
+  { name: "Government Engineering College, Idukki", points: 25, rankChange: 0 },
+  { name: "Government Engineering College, Thrissur", points: 25, rankChange: 0 },
+  { name: "Sahrdaya College of Engineering and Technology", points: 25, rankChange: 0 },
+  { name: "College of Engineering, Chengannur", points: 25, rankChange: 0 },
+  { name: "Sree Buddha College of Engineering,Pattoor", points: 25, rankChange: 0 },
+  { name: "Carmel college of Engineering and Technology", points: 25, rankChange: 0 },
+  { name: "Mea Engineering College, Perinthalmanna", points: 25, rankChange: 0 },
+  { name: "LBS College of Engineering, Kasargod", points: 25, rankChange: 0 },
+  { name: "Government Engineering College, Wayanad", points: 15, rankChange: 0 },
+  { name: "NSS College of Engineering, Palakkad", points: 15, rankChange: 0 },
+  { name: "NIT Calicut", points: -20, rankChange: 0 },
+  { name: "Government Engineering College, Bartonhill", points: 25, rankChange: 0 },
+  { name: "Sree Chitra Thirunal College Of Engineering", points: 25, rankChange: 0 },
+  { name: "College of engineering Trivandrum ", points: 25, rankChange: 0 },
+  { name: "Baselios Mathews II College of Engineering", points: 25, rankChange: 0 },
+  { name: "College Of Engineering Adoor", points: 25, rankChange: 0 },
+  { name: "TKM College of Engineering", points: 25, rankChange: 0 },
 ];
+
+const sortedColleges = [...colleges].sort((a, b) => b.points - a.points);
+let currentRank = 1;
+const rankedColleges = sortedColleges.map((college, index, arr) => {
+  if (index > 0 && college.points < arr[index - 1].points) {
+    currentRank++;
+  }
+  return { ...college, rank: currentRank };
+});
 
 export default function Home() {
   const router = useRouter();
@@ -168,14 +202,14 @@ export default function Home() {
         if (!ctx) return;
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        
+
         let color = 'rgba(40, 40, 40,'; // Accent color #282828
         if (this.colorVal < 0.35) {
           color = 'rgba(140, 116, 129,'; // Soft Plum-Grey (visible on white)
         } else if (this.colorVal < 0.7) {
           color = 'rgba(94, 22, 56,'; // Medium Plum
         }
-        
+
         ctx.fillStyle = color + this.alpha + ')';
         ctx.fill();
       }
@@ -220,11 +254,11 @@ export default function Home() {
       fibers.forEach((fiber) => {
         ctx.beginPath();
         const centerY = height * fiber.yRatio;
-        
+
         for (let x = 0; x < width; x += 12) {
           const angle = x * fiber.frequency + fiber.phase + (time * fiber.speed);
           const y = centerY + Math.sin(angle) * fiber.amplitude + Math.cos(angle * 0.4) * (fiber.amplitude * 0.35);
-          
+
           if (x === 0) {
             ctx.moveTo(x, y);
           } else {
@@ -233,15 +267,15 @@ export default function Home() {
         }
         ctx.strokeStyle = fiber.color;
         ctx.lineWidth = fiber.lineWidth;
-        
-        
+
+
         ctx.shadowBlur = 5;
         ctx.shadowColor = '#282828';
         ctx.stroke();
-        ctx.shadowBlur = 0; 
+        ctx.shadowBlur = 0;
       });
 
-    
+
       particles.forEach((p) => {
         p.update();
         p.draw();
@@ -272,15 +306,15 @@ export default function Home() {
       {/* 1. Intro Animation Overlay */}
       {animationStep < 4 && (
         <div className={introOverlayClass}>
-          <div 
+          <div
             className={`intro-text-wrapper ${animationStep >= 2 ? 'zoomed' : ''}`}
           >
             <h1 className="intro-heading">
               {word.split('').map((char, index) => {
                 const isGold = index >= 12;
                 return (
-                  <span 
-                    key={index} 
+                  <span
+                    key={index}
                     className={`intro-letter ${isGold ? 'gold-text' : ''}`}
                     style={char === ' ' ? { width: '0.25em' } : undefined}
                   >
@@ -295,7 +329,7 @@ export default function Home() {
 
       {/* 2. Main Premium Landing Page */}
       <div className={`landing-container ${animationStep >= 3 ? 'visible' : ''}`}>
-        
+
         {/* Navigation */}
         <header className="nav-header">
           <div className="nav-logo">
@@ -314,8 +348,8 @@ export default function Home() {
                 const delay = `${delayIndex * 0.06}s`;
                 delayIndex++;
                 return (
-                  <span 
-                    key={index} 
+                  <span
+                    key={index}
                     className={`logo-letter ${isGold ? 'logo-gold' : ''}`}
                     style={{ animationDelay: delay }}
                   >
@@ -362,9 +396,9 @@ export default function Home() {
                   height="18"
                   className="question-icon"
                 >
-                  <circle cx="12" cy="12" r="10"/>
-                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
-                  <line x1="12" y1="17" x2="12.01" y2="17"/>
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                  <line x1="12" y1="17" x2="12.01" y2="17" />
                 </svg>
                 <span>Know more about 6.0</span>
               </button>
@@ -383,10 +417,10 @@ export default function Home() {
                   height="16"
                   className="leaderboard-arrow-icon"
                 >
-                  <path d="m21 16-4 4-4-4"/>
-                  <path d="M17 20V4"/>
-                  <path d="m3 8 4-4 4 4"/>
-                  <path d="M7 4v16"/>
+                  <path d="m21 16-4 4-4-4" />
+                  <path d="M17 20V4" />
+                  <path d="m3 8 4-4 4 4" />
+                  <path d="M7 4v16" />
                 </svg>
               </button>
             </div>
@@ -395,16 +429,21 @@ export default function Home() {
 
         {/* Leaderboard Section */}
         <section className="leaderboard-section" id="events">
-          
+
           <div className="leaderboard-container">
             <h2 className="leaderboard-title">Current Leaderboard</h2>
             <p className="leaderboard-subheading">Who will claim the top spot?</p>
-            {/* <div className="leaderboard-list">
-              {colleges.map((college, index) => (
+            {<div className="leaderboard-list">
+              {rankedColleges.map((college, index) => (
                 <div key={index} className="leaderboard-card">
                   <div className="leaderboard-rank-wrapper">
-                    <span className="leaderboard-rank">
-                      {String(1).padStart(2, '0')}
+                    <span
+                      className="leaderboard-rank"
+                      style={{
+                        color: college.rank === 1 ? '#FFD700' : college.rank === 2 ? '#C0C0C0' : college.rank === 3 ? '#CD7F32' : undefined
+                      }}
+                    >
+                      {String(college.rank).padStart(2, '0')}
                     </span>
                   </div>
                   <div className="leaderboard-college-info">
@@ -436,7 +475,7 @@ export default function Home() {
                   </div>
                 </div>
               ))}
-            </div>*/}
+            </div>}
           </div>
         </section>
 
