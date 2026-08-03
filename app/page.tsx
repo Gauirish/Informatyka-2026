@@ -32,17 +32,27 @@ const colleges = [
   { name: "College of Engineering, Chengannur", points: 25, rankChange: 0 },
   { name: "Sree Buddha College of Engineering,Pattoor", points: 25, rankChange: 0 },
   { name: "Carmel college of Engineering and Technology", points: 25, rankChange: 0 },
+  { name: "MES College of Engineering, Kuttipuram", points: 50, rankChange: 0 },
+  { name: "Vimal Jyothi Engineering College, Chempri", points: 25, rankChange: 0 },
+  { name: "Government Engineering College Palakkad", points: 25, rankChange: 0 },
   { name: "Mea Engineering College, Perinthalmanna", points: 25, rankChange: 0 },
   { name: "LBS College of Engineering, Kasargod", points: 25, rankChange: 0 },
   { name: "Government Engineering College, Wayanad", points: 15, rankChange: 0 },
   { name: "NSS College of Engineering, Palakkad", points: 15, rankChange: 0 },
   { name: "NIT Calicut", points: -20, rankChange: 0 },
+  { name: "Mohandas College of Engineering & Technology", points: 50, rankChange: 0 },
   { name: "Government Engineering College, Bartonhill", points: 25, rankChange: 0 },
   { name: "Sree Chitra Thirunal College Of Engineering", points: 25, rankChange: 0 },
   { name: "College of engineering Trivandrum ", points: 25, rankChange: 0 },
   { name: "Baselios Mathews II College of Engineering", points: 25, rankChange: 0 },
   { name: "College Of Engineering Adoor", points: 25, rankChange: 0 },
   { name: "TKM College of Engineering", points: 25, rankChange: 0 },
+  { name: "Rajadhani Institute of Engineering & Technology", points: 25, rankChange: 0 },
+  { name: "College of Engineering Attingal", points: 25, rankChange: 0 },
+  { name: "Mar Baselious College of Engineering and Technology", points: 25, rankChange: 0 },
+  { name: "College of Engineering Kallopara", points: 25, rankChange: 0 },
+  { name: "LBS Institute of Technology for Women", points: 15, rankChange: 0 },
+
 ];
 
 const sortedColleges = [...colleges].sort((a, b) => b.points - a.points);
