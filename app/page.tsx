@@ -8,67 +8,72 @@ import { Menu, X, ChevronUp, ChevronDown, Minus } from 'lucide-react';
 const word = "INFORMATYKA 6.0";
 
 const colleges = [
-  { name: "Toc H Institute of Science and Technology", points: 50, rankChange: 0 },
-  { name: "St. Joseph's College of Engineering and Technology", points: 50, rankChange: 0 },
-  { name: "Adi Shankara Institute of Engineering and Technology", points: 25, rankChange: 0 },
-  { name: "CUSAT", points: 25, rankChange: 0 },
-  { name: "Federal Institute of Science and Technology", points: 25, rankChange: 0 },
-  { name: "Govt. Model Engineering College Thrikkakara", points: 25, rankChange: 0 },
-  { name: "Mar Athanasius College of Engineering", points: 25, rankChange: 0 },
-  { name: "Mar Baselios Institute of Technology and Science", points: 25, rankChange: 0 },
-  { name: "Rajagiri School of Engineering & Technology", points: 25, rankChange: 0 },
-  { name: "SCMS School of Engineering and Technology", points: 25, rankChange: 0 },
-  { name: "Muthoot Institute of Technology & Science ", points: 25, rankChange: 0 },
-  { name: "Sree Narayana Gurukulam College of Engineering", points: 25, rankChange: 0 },
-  { name: "VISAT Engineering College", points: 25, rankChange: 0 },
-  { name: "Rajiv Gandhi Institute of Technology", points: 25, rankChange: 0 },
-  { name: "College of Engineering Kidangoor", points: 25, rankChange: 0 },
-  { name: "Mangalam College of Engineering", points: 25, rankChange: 0 },
-  { name: "Amal Jyothi College of Engineering", points: 25, rankChange: 0 },
-  { name: "College of Engineering Poonjar", points: -20, rankChange: 0 },
-  { name: "Government Engineering College, Idukki", points: 25, rankChange: 0 },
-  { name: "Government Engineering College, Thrissur", points: 25, rankChange: 0 },
-  { name: "Sahrdaya College of Engineering and Technology", points: 25, rankChange: 0 },
-  { name: "College of Engineering, Chengannur", points: 25, rankChange: 0 },
-  { name: "Sree Buddha College of Engineering,Pattoor", points: 25, rankChange: 0 },
-  { name: "Carmel college of Engineering and Technology", points: 25, rankChange: 0 },
-  { name: "MES College of Engineering, Kuttipuram", points: 50, rankChange: 0 },
-  { name: "Vimal Jyothi Engineering College, Chempri", points: 25, rankChange: 0 },
-  { name: "Government Engineering College Palakkad", points: 25, rankChange: 0 },
-  { name: "Mea Engineering College, Perinthalmanna", points: 25, rankChange: 0 },
-  { name: "LBS College of Engineering, Kasargod", points: 25, rankChange: 0 },
-  { name: "Government Engineering College, Wayanad", points: 15, rankChange: 0 },
-  { name: "NSS College of Engineering, Palakkad", points: 15, rankChange: 0 },
-  { name: "NIT Calicut", points: -20, rankChange: 0 },
-  { name: "Mohandas College of Engineering & Technology", points: 50, rankChange: 0 },
-  { name: "Government Engineering College, Bartonhill", points: 25, rankChange: 0 },
-  { name: "Sree Chitra Thirunal College Of Engineering", points: 25, rankChange: 0 },
-  { name: "College of engineering Trivandrum ", points: 25, rankChange: 0 },
-  { name: "Baselios Mathews II College of Engineering", points: 25, rankChange: 0 },
-  { name: "College Of Engineering Adoor", points: 25, rankChange: 0 },
-  { name: "TKM College of Engineering", points: 25, rankChange: 0 },
-  { name: "Rajadhani Institute of Engineering & Technology", points: 25, rankChange: 0 },
-  { name: "College of Engineering Attingal", points: 25, rankChange: 0 },
-  { name: "Mar Baselious College of Engineering and Technology", points: 25, rankChange: 0 },
-  { name: "College of Engineering Kallopara", points: 25, rankChange: 0 },
-  { name: "LBS Institute of Technology for Women", points: 15, rankChange: 0 },
-
+  { name: "Toc H Institute of Science and Technology", points: 50, rankChange: 0, hub: "Kochi Hub" },
+  { name: "St. Joseph's College of Engineering and Technology", points: 50, rankChange: 0, hub: "Kochi Hub" },
+  { name: "Adi Shankara Institute of Engineering and Technology", points: 25, rankChange: 0, hub: "Kochi Hub" },
+  { name: "CUSAT", points: 25, rankChange: 0, hub: "Kochi Hub" },
+  { name: "Federal Institute of Science and Technology", points: 25, rankChange: 0, hub: "Kochi Hub" },
+  { name: "Govt. Model Engineering College Thrikkakara", points: 25, rankChange: 0, hub: "Kochi Hub" },
+  { name: "Mar Athanasius College of Engineering", points: 25, rankChange: 0, hub: "Kochi Hub" },
+  { name: "Mar Baselios Institute of Technology and Science", points: 25, rankChange: 0, hub: "Kochi Hub" },
+  { name: "Rajagiri School of Engineering & Technology", points: 25, rankChange: 0, hub: "Kochi Hub" },
+  { name: "SCMS School of Engineering and Technology", points: 25, rankChange: 0, hub: "Kochi Hub" },
+  { name: "Muthoot Institute of Technology & Science ", points: 25, rankChange: 0, hub: "Kochi Hub" },
+  { name: "Sree Narayana Gurukulam College of Engineering", points: 25, rankChange: 0, hub: "Kochi Hub" },
+  { name: "VISAT Engineering College", points: 25, rankChange: 0, hub: "Kochi Hub" },
+  { name: "Rajiv Gandhi Institute of Technology", points: 25, rankChange: 0, hub: "Kochi Hub" },
+  { name: "College of Engineering Kidangoor", points: 25, rankChange: 0, hub: "Kochi Hub" },
+  { name: "Mangalam College of Engineering", points: 25, rankChange: 0, hub: "Kochi Hub" },
+  { name: "Amal Jyothi College of Engineering", points: 25, rankChange: 0, hub: "Kochi Hub" },
+  { name: "College of Engineering Poonjar", points: -20, rankChange: 0, hub: "Kochi Hub" },
+  { name: "Government Engineering College, Idukki", points: 25, rankChange: 0, hub: "Kochi Hub" },
+  { name: "Government Engineering College, Thrissur", points: 25, rankChange: 0, hub: "Kochi Hub" },
+  { name: "Sahrdaya College of Engineering and Technology", points: 25, rankChange: 0, hub: "Kochi Hub" },
+  { name: "College of Engineering, Chengannur", points: 25, rankChange: 0, hub: "Kochi Hub" },
+  { name: "Sree Buddha College of Engineering,Pattoor", points: 25, rankChange: 0, hub: "Kochi Hub" },
+  { name: "Carmel college of Engineering and Technology", points: 25, rankChange: 0, hub: "Kochi Hub" },
+  { name: "MES College of Engineering, Kuttipuram", points: 50, rankChange: 0, hub: "Malabar Hub" },
+  { name: "Vimal Jyothi Engineering College, Chempri", points: 25, rankChange: 0, hub: "Malabar Hub" },
+  { name: "Government Engineering College Palakkad", points: 25, rankChange: 0, hub: "Malabar Hub" },
+  { name: "Mea Engineering College, Perinthalmanna", points: 25, rankChange: 0, hub: "Malabar Hub" },
+  { name: "LBS College of Engineering, Kasargod", points: 25, rankChange: 0, hub: "Malabar Hub" },
+  { name: "Government Engineering College, Wayanad", points: 15, rankChange: 0, hub: "Malabar Hub" },
+  { name: "NSS College of Engineering, Palakkad", points: 15, rankChange: 0, hub: "Malabar Hub" },
+  { name: "NIT Calicut", points: -20, rankChange: 0, hub: "Malabar Hub" },
+  { name: "Mohandas College of Engineering & Technology", points: 50, rankChange: 0, hub: "Travancore Hub" },
+  { name: "Government Engineering College, Bartonhill", points: 25, rankChange: 0, hub: "Travancore Hub" },
+  { name: "Sree Chitra Thirunal College Of Engineering", points: 25, rankChange: 0, hub: "Travancore Hub" },
+  { name: "College of engineering Trivandrum ", points: 25, rankChange: 0, hub: "Travancore Hub" },
+  { name: "Baselios Mathews II College of Engineering", points: 25, rankChange: 0, hub: "Travancore Hub" },
+  { name: "College Of Engineering Adoor", points: 25, rankChange: 0, hub: "Travancore Hub" },
+  { name: "TKM College of Engineering", points: 25, rankChange: 0, hub: "Travancore Hub" },
+  { name: "Rajadhani Institute of Engineering & Technology", points: 25, rankChange: 0, hub: "Travancore Hub" },
+  { name: "College of Engineering Attingal", points: 25, rankChange: 0, hub: "Travancore Hub" },
+  { name: "Mar Baselious College of Engineering and Technology", points: 25, rankChange: 0, hub: "Travancore Hub" },
+  { name: "College of Engineering Kallopara", points: 25, rankChange: 0, hub: "Travancore Hub" },
+  { name: "LBS Institute of Technology for Women", points: 15, rankChange: 0, hub: "Travancore Hub" },
 ];
-
-const sortedColleges = [...colleges].sort((a, b) => b.points - a.points);
-let currentRank = 1;
-const rankedColleges = sortedColleges.map((college, index, arr) => {
-  if (index > 0 && college.points < arr[index - 1].points) {
-    currentRank++;
-  }
-  return { ...college, rank: currentRank };
-});
 
 export default function Home() {
   const router = useRouter();
   const [animationStep, setAnimationStep] = useState(0);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [selectedHub, setSelectedHub] = useState<string>("All");
   const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  const filteredColleges = selectedHub === "All" 
+    ? colleges 
+    : colleges.filter(college => college.hub === selectedHub);
+
+  const sortedColleges = [...filteredColleges].sort((a, b) => b.points - a.points);
+  
+  let currentRank = 1;
+  const rankedColleges = sortedColleges.map((college, index, arr) => {
+    if (index > 0 && college.points < arr[index - 1].points) {
+      currentRank++;
+    }
+    return { ...college, rank: currentRank };
+  });
 
   const scrollToLeaderboard = () => {
     const element = document.querySelector('.leaderboard-section');
@@ -443,6 +448,30 @@ export default function Home() {
           <div className="leaderboard-container">
             <h2 className="leaderboard-title">Current Leaderboard</h2>
             <p className="leaderboard-subheading">Who will claim the top spot?</p>
+            
+            <div className="hub-filter-container" style={{ display: 'flex', justifyContent: 'center', gap: '10px', marginBottom: '30px', flexWrap: 'wrap' }}>
+              {["All", "Travancore Hub", "Kochi Hub", "Malabar Hub"].map(hub => (
+                <button 
+                  key={hub} 
+                  onClick={() => setSelectedHub(hub)}
+                  className={`hub-filter-btn ${selectedHub === hub ? 'active' : ''}`}
+                  style={{
+                    padding: '8px 20px',
+                    borderRadius: '25px',
+                    border: '1px solid #5E1638',
+                    backgroundColor: selectedHub === hub ? '#5E1638' : 'transparent',
+                    color: selectedHub === hub ? '#fff' : '#5E1638',
+                    cursor: 'pointer',
+                    transition: 'all 0.3s ease',
+                    fontWeight: 600,
+                    fontSize: '14px'
+                  }}
+                >
+                  {hub}
+                </button>
+              ))}
+            </div>
+
             {<div className="leaderboard-list">
               {rankedColleges.map((college, index) => (
                 <div key={index} className="leaderboard-card">
