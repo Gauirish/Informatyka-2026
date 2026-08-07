@@ -51,7 +51,7 @@ const colleges = [
   { name: "College of Engineering Attingal", points: 25, rankChange: 0, hub: "Travancore Hub" },
   { name: "Mar Baselious College of Engineering and Technology", points: 25, rankChange: 0, hub: "Travancore Hub" },
   { name: "College of Engineering Kallopara", points: 25, rankChange: 0, hub: "Travancore Hub" },
-  { name: "LBS Institute of Technology for Women", points: 15, rankChange: 0, hub: "Travancore Hub" },
+  { name: "LBS Institute of Technology for Women", points: 25, rankChange: 0, hub: "Travancore Hub" },
 ];
 
 export default function Home() {
