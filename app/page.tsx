@@ -3,7 +3,7 @@
 import { useEffect, useState, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { Menu, X, ChevronUp, ChevronDown, Minus } from 'lucide-react';
+import { Menu, X, ChevronUp, ChevronDown, Minus, Users, Calendar, GraduationCap, MapPin } from 'lucide-react';
 
 const word = "INFORMATYKA 6.0";
 
@@ -63,6 +63,74 @@ const colleges = [
   { name: "College of Engineering Kallopara", points: 10, rankChange: 0, hub: "Travancore Hub" },
   { name: "LBS Institute of Technology for Women", points: 105, rankChange: 0, hub: "Travancore Hub" },
 ];
+
+interface StatCardProps {
+  icon: React.ComponentType<{ size?: number; className?: string }>;
+  targetNumber: number;
+  suffix?: string;
+  label: string;
+  desc: string;
+}
+
+function StatCard({ icon: Icon, targetNumber, suffix = "", label, desc }: StatCardProps) {
+  const [count, setCount] = useState(0);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [hasAnimated, setHasAnimated] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    if (!('IntersectionObserver' in window)) {
+      setCount(targetNumber);
+      setHasAnimated(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && !hasAnimated) {
+          setHasAnimated(true);
+          const duration = 1600;
+          const startTime = performance.now();
+
+          const animate = (currentTime: number) => {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const easeOut = 1 - Math.pow(1 - progress, 3);
+            setCount(Math.floor(easeOut * targetNumber));
+
+            if (progress < 1) {
+              requestAnimationFrame(animate);
+            } else {
+              setCount(targetNumber);
+            }
+          };
+          requestAnimationFrame(animate);
+        }
+      },
+      { threshold: 0.15 }
+    );
+
+    if (cardRef.current) {
+      observer.observe(cardRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, [hasAnimated, targetNumber]);
+
+  return (
+    <div ref={cardRef} className="stat-card">
+      <div className="stat-icon-wrapper">
+        <Icon size={28} />
+      </div>
+      <div className="stat-number">
+        {(hasAnimated ? count : targetNumber).toLocaleString()}{suffix}
+      </div>
+      <div className="stat-label">{label}</div>
+      <p className="stat-desc">{desc}</p>
+    </div>
+  );
+}
 
 
 export default function Home() {
@@ -452,6 +520,50 @@ export default function Home() {
             </div>
           </div>
         </main>
+
+        {/* Impact & Milestones Section */}
+        <section className="stats-section">
+          <div className="stats-container">
+            <div className="stats-header">
+              <span className="stats-badge">Our Impact</span>
+              <h2 className="stats-title">Informatyka 6.0 Reach</h2>
+              <p className="stats-subtitle">
+                Inspiring minds, driving innovation, and celebrating technology across Kerala.
+              </p>
+            </div>
+
+            <div className="stats-grid">
+              <StatCard
+                icon={Users}
+                targetNumber={11500}
+                suffix="+"
+                label="People Reached"
+                desc="Event reached 11,500+ students and tech enthusiasts across communities."
+              />
+              <StatCard
+                icon={Calendar}
+                targetNumber={240}
+                suffix="+"
+                label="Events Conducted"
+                desc="240+ workshops, competitions, talks, and technical sessions conducted."
+              />
+              <StatCard
+                icon={GraduationCap}
+                targetNumber={50}
+                suffix="+"
+                label="Colleges Participating"
+                desc="Active IEEE Computer Society Student Branch Chapters collaborating together."
+              />
+              <StatCard
+                icon={MapPin}
+                targetNumber={3}
+                suffix=""
+                label="Regional Hubs"
+                desc="Connecting institutions across Kochi, Malabar, and Travancore Hubs."
+              />
+            </div>
+          </div>
+        </section>
 
         {/* Leaderboard Section */}
         <section className="leaderboard-section" id="events">

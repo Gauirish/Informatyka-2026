@@ -638,6 +638,221 @@ html.has-seen-intro .landing-container {
   }
 }
 
+/* Impact & Milestones Stats Section */
+.stats-section {
+  padding: 5rem 2rem;
+  background-color: var(--bg-primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  border-bottom: 1px solid rgba(153, 136, 121, 0.2);
+}
+
+.stats-container {
+  width: 100%;
+  max-width: 68rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stats-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stats-badge {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin-bottom: 0.6rem;
+  display: inline-block;
+}
+
+.stats-title {
+  font-family: var(--font-title);
+  font-size: min(7vw, 2.6rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.75rem;
+}
+
+.stats-subtitle {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  opacity: 0.85;
+  max-width: 38rem;
+  line-height: 1.6;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--bg-secondary);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 18px rgba(40, 40, 40, 0.05);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--text-primary), transparent);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(189, 44, 112, 0.6);
+  box-shadow: 0 12px 32px rgba(189, 44, 112, 0.18);
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.stat-card:hover::before {
+  opacity: 1;
+}
+
+.stat-icon-wrapper {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: rgba(189, 44, 112, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  margin-bottom: 1.25rem;
+  transition: all 0.35s ease;
+  border: 1px solid rgba(189, 44, 112, 0.2);
+}
+
+.stat-card:hover .stat-icon-wrapper {
+  transform: scale(1.1) rotate(4deg);
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  box-shadow: 0 6px 16px rgba(189, 44, 112, 0.3);
+}
+
+.stat-number {
+  font-family: var(--font-title);
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+}
+
+.stat-label {
+  font-family: var(--font-sans);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.6rem;
+}
+
+.stat-desc {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  opacity: 0.8;
+  line-height: 1.5;
+}
+
+@media (max-width: 1024px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .stats-section {
+    padding: 3rem 1rem;
+  }
+  .stats-header {
+    margin-bottom: 2rem;
+  }
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+  .stat-card {
+    padding: 1.4rem 0.85rem;
+    border-radius: 16px;
+  }
+  .stat-icon-wrapper {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    margin-bottom: 0.85rem;
+  }
+  .stat-icon-wrapper svg {
+    width: 22px;
+    height: 22px;
+  }
+  .stat-number {
+    font-size: min(6vw, 1.75rem);
+    margin-bottom: 0.35rem;
+  }
+  .stat-label {
+    font-size: 0.92rem;
+    margin-bottom: 0.35rem;
+  }
+  .stat-desc {
+    font-size: 0.76rem;
+    line-height: 1.35;
+  }
+}
+
+@media (max-width: 400px) {
+  .stats-grid {
+    gap: 0.5rem;
+  }
+  .stat-card {
+    padding: 1.1rem 0.6rem;
+  }
+  .stat-number {
+    font-size: 1.45rem;
+  }
+  .stat-label {
+    font-size: 0.85rem;
+  }
+  .stat-desc {
+    font-size: 0.72rem;
+  }
+}
+
 /* Leaderboard Section */
 .leaderboard-section {
   padding: calc(6rem - 2px) 2rem 8rem 2rem;
