@@ -45,7 +45,7 @@ const colleges = [
   { name: "Government Engineering College Palakkad", points: 85, rankChange: 0, hub: "Malabar Hub" },
   { name: "Mea Engineering College, Perinthalmanna", points: 90, rankChange: 0, hub: "Malabar Hub" },
   { name: "LBS College of Engineering, Kasargod", points: 40, rankChange: 0, hub: "Malabar Hub" },
-  { name: "Government Engineering College, Wayanad", points: 130, rankChange: 0, hub: "Malabar Hub" },
+  { name: "Government Engineering College, Wayanad", points: 190, rankChange: 0, hub: "Malabar Hub" },
   { name: "NSS College of Engineering, Palakkad", points: 0, rankChange: 0, hub: "Malabar Hub" },
   { name: "NIT Calicut", points: -20, rankChange: 0, hub: "Malabar Hub" },
 
